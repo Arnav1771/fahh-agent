@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="fahh agent is the terminal coding agent from Fahh Editor. Run it in any terminal as fahh agent (binary fahh-agent). It reads, edits and runs code, asks before it changes anything, works with your own provider key, and keeps sessions you can resume.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f0f0f'/%3E%3Cpath d='M8 10h16v2H8zM8 14h10v2H8zM10 18h6v2h-6z' fill='%237dd3fc'/%3E%3C/svg%3E">
+<title>fahh agent &mdash; terminal coding agent from Fahh Editor</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <div class="theme-toggle" id="theme-toggle" role="switch" aria-checked="false" aria-label="Switch theme" tabindex="0">
+      <span class="visually-hidden">Switch theme</span>
+    </div>
+    <a class="brand" href="#top">fahh<span class="brand-agent"> agent</span></a>
+    <nav class="skip-nav"><a class="skip-link" href="#content">Skip to content</a></nav>
+  </div>
+</header>
+
+<main id="content">
+  <div class="wrap">
+
+    <section id="top">
+      <h1>fahh agent</h1>
+      <p class="lead">The terminal coding agent from Fahh Editor &mdash; a Claude Code-style agent you run in any terminal as <code>fahh agent</code> (binary <code>fahh-agent</code>), with <code>fahh-agent --json</code> as the machine interface editors use.</p>
+      <p class="for">For people who live in the shell: it reads, edits and runs things in your project, asks before it changes anything, works with your own provider key, and keeps sessions you can resume.</p>
+
+      <div class="terminal" aria-label="Real commands fahh agent has &mdash; no output shown">
+        <div class="terminal-bar">
+          <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+          <span class="terminal-title">fahh agent</span>
+        </div>
+        <pre class="terminal-body"><span class="prompt">&gt;</span> <span class="cmd">fahh agent</span>
+<span class="prompt">&gt;</span> <span class="cmd">fahh agent "add a test for parse_date"</span>
+<span class="prompt">&gt;</span> <span class="cmd">fahh agent --provider ollama --model qwen2.5-coder</span>
+<span class="prompt">&gt;</span> <span class="cmd">fahh agent -p "summarise this repo"</span>
+<span class="prompt">&gt;</span> <span class="cmd">fahh agent -c</span>
+<span class="prompt">&gt;</span> <span class="cmd">fahh-agent --json</span>
+<span class="prompt">&gt;</span> <span class="cmd">fahh-agent models list --provider groq</span>
+<span class="prompt">&gt;</span> <span class="cmd">fahh-agent sessions ls</span>
+<span class="note">Commands only &mdash; fahh agent shows its own output.</span>
+        </pre>
+      </div>
+    </section>
+
+    <section id="install">
+      <h2>Install</h2>
+      <p>The <code>fahh-agent</code> program ships inside <strong>Fahh Editor</strong> until the agent has its own build. One command installs it and puts <code>fahh-agent</code> on your PATH.</p>
+      <div class="codeblock">
+        <button class="copy" data-copy="curl -fsSL https://arnav1771.github.io/fahh-agent/install.sh | sh" aria-label="Copy the Linux and macOS install command">Copy</button>
+        <pre><code>curl -fsSL https://arnav1771.github.io/fahh-agent/install.sh | sh</code></pre>
+      </div>
+      <p class="hint">Linux and macOS. The Linux install was tested; the macOS install was not run.</p>
+      <div class="codeblock">
+        <button class="copy" data-copy="irm https://arnav1771.github.io/fahh-agent/install.ps1 | iex" aria-label="Copy the Windows install command">Copy</button>
+        <pre><code>irm https://arnav1771.github.io/fahh-agent/install.ps1 | iex</code></pre>
+      </div>
+      <p class="hint">Windows (PowerShell). Not run on Windows yet; it starts the Fahh Editor installer.</p>
+      <ol>
+        <li>Open a new terminal in a project folder and run <code>fahh-agent</code> (Linux and macOS also accept <code>fahh agent</code>).</li>
+        <li>Set a provider key first, for example <code>export GROQ_API_KEY=...</code>. Ollama needs no key.</li>
+      </ol>
+      <div class="codeblock">
+        <button class="copy" data-copy="export GROQ_API_KEY=&lt;your key&gt;" aria-label="Copy command">Copy</button>
+        <pre><code>export GROQ_API_KEY=&lt;your key&gt;
+cd my-project
+fahh agent</code></pre>
+      </div>
+      <p class="hint">From source: <code>git clone https://github.com/Arnav1771/fahh-ide.git &amp;&amp; cd fahh-ide/src-tauri &amp;&amp; cargo run --bin fahh-agent -- "add a test for parse_date"</code></p>
+    </section>
+
+    <section id="features">
+      <h2>What it does</h2>
+      <ul class="feature-list">
+        <li><strong>Works in any terminal, no window.</strong> Start with <code>fahh agent</code> (or <code>fahh-agent</code> on Windows). No prompt starts a REPL &mdash; type a request or use a slash command.</li>
+        <li><strong>Reads, edits and runs code.</strong> Tools include <code>list_dir</code>, <code>read_file</code>, <code>search</code>, <code>edit_file</code>, <code>write_file</code>, <code>run_command</code>, <code>web_fetch</code> and <code>get_diagnostics</code>.</li>
+        <li><strong>Asks before it changes anything.</strong> Every edit shows a diff first and every command is shown before it runs, with <code>[y]es / [N]o / [a]lways</code> (<code>[e]dit</code> for commands). "Always" is remembered for your project; a project itself cannot pre-approve anything.</li>
+        <li><strong>Your own provider key.</strong> Groq (default), NVIDIA NIM, OpenRouter, Gemini, Anthropic, or Ollama for a local model with no key. Keys come from environment variables only and are never printed.</li>
+        <li><strong>Modes.</strong> <code>normal</code> (ask, default), <code>accept-edits</code>, <code>smart</code> (a judge model screens commands), <code>plan</code> (read-only; writes a plan file), <code>bypass</code> (auto-approves; deny rules still apply).</li>
+        <li><strong>Sessions you can resume.</strong> Saved per folder with checkpoints: list, resume, continue, fork, revert a step, export, compact.</li>
+        <li><strong>Slash commands.</strong> <code>/help</code>, <code>/model</code>, <code>/mode</code>, <code>/ask</code>, <code>/plan</code>, <code>/loop</code>, <code>/compact</code>, <code>/context</code>, <code>/usage</code>, <code>/revert</code>, <code>/export</code>, <code>/skills</code>, <code>/agents</code>, <code>/agent</code> and more.</li>
+        <li><strong>Subagents and skills.</strong> Built-in <code>explore</code>, <code>reviewer</code> and <code>planner</code> subagents, plus your own in <code>.fahh/agents/</code>. Skills live as <code>SKILL.md</code> folders in <code>.fahh/skills/</code> (project) and <code>~/.fahh/skills/</code> (every project).</li>
+        <li><strong><code>--json</code> machine interface.</strong> Editors drive the agent over stdin/stdout JSON lines; Fahh Familiar (VS Code) uses this.</li>
+      </ul>
+    </section>
+
+    <section id="modes">
+      <h2>Modes and providers</h2>
+      <div class="table-wrap">
+      <table>
+        <caption>Permission modes (<code>--mode normal|accept-edits|smart|plan|bypass</code>)</caption>
+        <thead><tr><th>Mode</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td><code>normal</code> (default)</td><td>Asks before every edit and command. Diffs shown first.</td></tr>
+          <tr><td><code>accept-edits</code></td><td>Edits apply without asking; commands still ask.</td></tr>
+          <tr><td><code>smart</code></td><td>A judge model screens each command before it runs.</td></tr>
+          <tr><td><code>plan</code></td><td>Read-only; writes <code>.fahh/plans/&lt;id&gt;.md</code> for you to approve and implement.</td></tr>
+          <tr><td><code>bypass</code></td><td>Every prompt auto-approved. Built-in denies (sudo, <code>rm -rf /*</code>, <code>git push --force</code>, <code>.git/*</code>, <code>.fahh/permissions.json</code>) and your rules still apply.</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <div class="table-wrap">
+      <table>
+        <caption>Providers (key from an environment variable; Ollama needs none)</caption>
+        <thead><tr><th>Provider</th><th>Key</th><th>Base URL</th></tr></thead>
+        <tbody>
+          <tr><td>Groq (default)</td><td><code>GROQ_API_KEY</code></td><td><code>https://api.groq.com/openai/v1</code></td></tr>
+          <tr><td>NVIDIA NIM</td><td><code>NVIDIA_API_KEY</code></td><td><code>https://integrate.api.nvidia.com/v1</code></td></tr>
+          <tr><td>OpenRouter</td><td><code>OPENROUTER_API_KEY</code></td><td><code>https://openrouter.ai/api/v1</code></td></tr>
+          <tr><td>Gemini</td><td><code>GEMINI_API_KEY</code></td><td><code>https://generativelanguage.googleapis.com/v1beta/openai</code></td></tr>
+          <tr><td>Anthropic</td><td><code>ANTHROPIC_API_KEY</code></td><td><code>https://api.anthropic.com</code></td></tr>
+          <tr><td>Ollama</td><td>none</td><td><code>http://localhost:11434/v1</code></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="hint">Use <code>fahh-agent models list --provider groq</code> to see what your key can use right now.</p>
+    </section>
+
+    <section id="fahh-pieces">
+      <h2>How it fits with the other Fahh pieces</h2>
+      <div class="table-wrap">
+      <table>
+        <caption>Fahh is a small family. Each product is a separate repo.</caption>
+        <thead><tr><th>Product</th><th>What it is</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>fahh agent</strong></td>
+            <td>The terminal coding agent this page describes.</td>
+            <td><a href="https://github.com/Arnav1771/fahh-agent">Arnav1771/fahh-agent</a> (this page); agent source in <code>src-tauri/src/agent/</code> of <a href="https://github.com/Arnav1771/fahh-ide">Arnav1771/fahh-ide</a></td>
+          </tr>
+          <tr>
+            <td><strong>Fahh Editor</strong></td>
+            <td>The spatial AI code editor. Runs this agent as the Fahh Local panel.</td>
+            <td><a href="https://github.com/Arnav1771/fahh-ide">Arnav1771/fahh-ide</a></td>
+          </tr>
+          <tr>
+            <td><strong>Fahh Familiar</strong></td>
+            <td>VS Code extension (<strong>not</strong> "Fahh Local"). Extension id <code>stealth-keqing.fahh-local-chat</code>. Uses <code>fahh-agent --json</code>.</td>
+            <td><a href="https://github.com/Arnav1771/fahh-familiar">Arnav1771/fahh-familiar</a></td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="hint"><strong>Fahh - Sound on Error</strong> is a different extension in another repo and is not part of this page.</p>
+    </section>
+
+    <section id="source">
+      <h2>Source and licence</h2>
+      <ul>
+        <li><strong>Agent source:</strong> <a href="https://github.com/Arnav1771/fahh-ide/tree/main/src-tauri/src/agent">github.com/Arnav1771/fahh-ide, src-tauri/src/agent/</a></li>
+        <li><strong>This page and docs:</strong> <a href="https://github.com/Arnav1771/fahh-agent">github.com/Arnav1771/fahh-agent</a></li>
+        <li><strong>Licence:</strong> MIT &mdash; the agent ships in Fahh Editor; see <a href="https://github.com/Arnav1771/fahh-ide/blob/main/LICENSE">fahh-ide/LICENSE</a>.</li>
+      </ul>
+    </section>
+
+    <section id="get-started">
+      <h2>Get started</h2>
+      <ol>
+        <li>Install it: <code>curl -fsSL https://arnav1771.github.io/fahh-agent/install.sh | sh</code> (Windows: <code>irm https://arnav1771.github.io/fahh-agent/install.ps1 | iex</code>), or build the agent from source.</li>
+        <li>Export a provider key, for example <code>export GROQ_API_KEY=&lt;your key&gt;</code>.</li>
+        <li>Run <code>fahh-agent</code> in a project folder. Type <code>/help</code> to list slash commands.</li>
+        <li>Try <code>fahh agent "add a test for parse_date"</code>. It shows a diff and asks before it changes anything.</li>
+      </ol>
+      <div class="codeblock">
+        <button class="copy" data-copy="export GROQ_API_KEY=&lt;your key&gt;
+
+cd my-project
+fahh agent" aria-label="Copy get started commands">Copy</button>
+        <pre><code>export GROQ_API_KEY=&lt;your key&gt;
+cd my-project
+fahh agent</code></pre>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Published on GitHub Pages: <a href="https://arnav1771.github.io/fahh-agent/">https://arnav1771.github.io/fahh-agent/</a> &middot; Source: <a href="https://github.com/Arnav1771/fahh-agent">github.com/Arnav1771/fahh-agent</a></p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
