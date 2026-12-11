@@ -3,185 +3,349 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="fahh agent is the terminal coding agent from Fahh Editor. Run it in any terminal as fahh agent (binary fahh-agent). It reads, edits and runs code, asks before it changes anything, works with your own provider key, and keeps sessions you can resume.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f0f0f'/%3E%3Cpath d='M8 10h16v2H8zM8 14h10v2H8zM10 18h6v2h-6z' fill='%237dd3fc'/%3E%3C/svg%3E">
-<title>fahh agent &mdash; terminal coding agent from Fahh Editor</title>
+<title>fahh-agent: a coding agent for the terminal</title>
+<meta name="description" content="fahh-agent reads, edits and runs code in your project from a terminal, and asks before it changes anything. It is the agent from Fahh Editor, without the window. Bring your own provider key.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#EEE8D8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C1330" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>
+(function () {
+  var d = document.documentElement;
+  d.className += " js";
+  try {
+    var t = localStorage.getItem("fahh-agent-theme");
+    if (t === "light" || t === "dark") d.setAttribute("data-theme", t);
+  } catch (e) {}
+})();
+</script>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<header class="site-header">
-  <div class="wrap">
-    <div class="theme-toggle" id="theme-toggle" role="switch" aria-checked="false" aria-label="Switch theme" tabindex="0">
-      <span class="visually-hidden">Switch theme</span>
-    </div>
-    <a class="brand" href="#top">fahh<span class="brand-agent"> agent</span></a>
-    <nav class="skip-nav"><a class="skip-link" href="#content">Skip to content</a></nav>
-  </div>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <a class="mark" href="#top" aria-label="fahh-agent, top of page">
+    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 4l8 6-8 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/><rect x="12" y="15" width="6" height="2.6" fill="var(--acc)"/></svg>
+    <span>fahh-agent</span>
+  </a>
+  <nav class="nav" aria-label="Sections">
+    <a class="keep" href="#install">install</a>
+    <a href="#commands">commands</a>
+    <a href="#family">family</a>
+    <a href="#source">source</a>
+  </nav>
+  <button class="theme" id="theme" type="button" aria-pressed="false" aria-label="Dark theme">
+    <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    <span>dark</span>
+  </button>
 </header>
 
-<main id="content">
-  <div class="wrap">
+<main id="main">
 
-    <section id="top">
-      <h1>fahh agent</h1>
-      <p class="lead">The terminal coding agent from Fahh Editor &mdash; a Claude Code-style agent you run in any terminal as <code>fahh agent</code> (binary <code>fahh-agent</code>), with <code>fahh-agent --json</code> as the machine interface editors use.</p>
-      <p class="for">For people who live in the shell: it reads, edits and runs things in your project, asks before it changes anything, works with your own provider key, and keeps sessions you can resume.</p>
-
-      <div class="terminal" aria-label="Real commands fahh agent has &mdash; no output shown">
-        <div class="terminal-bar">
-          <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
-          <span class="terminal-title">fahh agent</span>
-        </div>
-        <pre class="terminal-body"><span class="prompt">&gt;</span> <span class="cmd">fahh agent</span>
-<span class="prompt">&gt;</span> <span class="cmd">fahh agent "add a test for parse_date"</span>
-<span class="prompt">&gt;</span> <span class="cmd">fahh agent --provider ollama --model qwen2.5-coder</span>
-<span class="prompt">&gt;</span> <span class="cmd">fahh agent -p "summarise this repo"</span>
-<span class="prompt">&gt;</span> <span class="cmd">fahh agent -c</span>
-<span class="prompt">&gt;</span> <span class="cmd">fahh-agent --json</span>
-<span class="prompt">&gt;</span> <span class="cmd">fahh-agent models list --provider groq</span>
-<span class="prompt">&gt;</span> <span class="cmd">fahh-agent sessions ls</span>
-<span class="note">Commands only &mdash; fahh agent shows its own output.</span>
-        </pre>
-      </div>
-    </section>
-
-    <section id="install">
-      <h2>Install</h2>
-      <p>The <code>fahh-agent</code> program ships inside <strong>Fahh Editor</strong> until the agent has its own build. One command installs it and puts <code>fahh-agent</code> on your PATH.</p>
-      <div class="codeblock">
-        <button class="copy" data-copy="curl -fsSL https://arnav1771.github.io/fahh-agent/install.sh | sh" aria-label="Copy the Linux and macOS install command">Copy</button>
-        <pre><code>curl -fsSL https://arnav1771.github.io/fahh-agent/install.sh | sh</code></pre>
-      </div>
-      <p class="hint">Linux and macOS. The Linux install was tested; the macOS install was not run.</p>
-      <div class="codeblock">
-        <button class="copy" data-copy="irm https://arnav1771.github.io/fahh-agent/install.ps1 | iex" aria-label="Copy the Windows install command">Copy</button>
-        <pre><code>irm https://arnav1771.github.io/fahh-agent/install.ps1 | iex</code></pre>
-      </div>
-      <p class="hint">Windows (PowerShell). Not run on Windows yet; it starts the Fahh Editor installer.</p>
-      <ol>
-        <li>Open a new terminal in a project folder and run <code>fahh-agent</code> (Linux and macOS also accept <code>fahh agent</code>).</li>
-        <li>Set a provider key first, for example <code>export GROQ_API_KEY=...</code>. Ollama needs no key.</li>
-      </ol>
-      <div class="codeblock">
-        <button class="copy" data-copy="export GROQ_API_KEY=&lt;your key&gt;" aria-label="Copy command">Copy</button>
-        <pre><code>export GROQ_API_KEY=&lt;your key&gt;
-cd my-project
-fahh agent</code></pre>
-      </div>
-      <p class="hint">From source: <code>git clone https://github.com/Arnav1771/fahh-ide.git &amp;&amp; cd fahh-ide/src-tauri &amp;&amp; cargo run --bin fahh-agent -- "add a test for parse_date"</code></p>
-    </section>
-
-    <section id="features">
-      <h2>What it does</h2>
-      <ul class="feature-list">
-        <li><strong>Works in any terminal, no window.</strong> Start with <code>fahh agent</code> (or <code>fahh-agent</code> on Windows). No prompt starts a REPL &mdash; type a request or use a slash command.</li>
-        <li><strong>Reads, edits and runs code.</strong> Tools include <code>list_dir</code>, <code>read_file</code>, <code>search</code>, <code>edit_file</code>, <code>write_file</code>, <code>run_command</code>, <code>web_fetch</code> and <code>get_diagnostics</code>.</li>
-        <li><strong>Asks before it changes anything.</strong> Every edit shows a diff first and every command is shown before it runs, with <code>[y]es / [N]o / [a]lways</code> (<code>[e]dit</code> for commands). "Always" is remembered for your project; a project itself cannot pre-approve anything.</li>
-        <li><strong>Your own provider key.</strong> Groq (default), NVIDIA NIM, OpenRouter, Gemini, Anthropic, or Ollama for a local model with no key. Keys come from environment variables only and are never printed.</li>
-        <li><strong>Modes.</strong> <code>normal</code> (ask, default), <code>accept-edits</code>, <code>smart</code> (a judge model screens commands), <code>plan</code> (read-only; writes a plan file), <code>bypass</code> (auto-approves; deny rules still apply).</li>
-        <li><strong>Sessions you can resume.</strong> Saved per folder with checkpoints: list, resume, continue, fork, revert a step, export, compact.</li>
-        <li><strong>Slash commands.</strong> <code>/help</code>, <code>/model</code>, <code>/mode</code>, <code>/ask</code>, <code>/plan</code>, <code>/loop</code>, <code>/compact</code>, <code>/context</code>, <code>/usage</code>, <code>/revert</code>, <code>/export</code>, <code>/skills</code>, <code>/agents</code>, <code>/agent</code> and more.</li>
-        <li><strong>Subagents and skills.</strong> Built-in <code>explore</code>, <code>reviewer</code> and <code>planner</code> subagents, plus your own in <code>.fahh/agents/</code>. Skills live as <code>SKILL.md</code> folders in <code>.fahh/skills/</code> (project) and <code>~/.fahh/skills/</code> (every project).</li>
-        <li><strong><code>--json</code> machine interface.</strong> Editors drive the agent over stdin/stdout JSON lines; Fahh Familiar (VS Code) uses this.</li>
-      </ul>
-    </section>
-
-    <section id="modes">
-      <h2>Modes and providers</h2>
-      <div class="table-wrap">
-      <table>
-        <caption>Permission modes (<code>--mode normal|accept-edits|smart|plan|bypass</code>)</caption>
-        <thead><tr><th>Mode</th><th>What it does</th></tr></thead>
-        <tbody>
-          <tr><td><code>normal</code> (default)</td><td>Asks before every edit and command. Diffs shown first.</td></tr>
-          <tr><td><code>accept-edits</code></td><td>Edits apply without asking; commands still ask.</td></tr>
-          <tr><td><code>smart</code></td><td>A judge model screens each command before it runs.</td></tr>
-          <tr><td><code>plan</code></td><td>Read-only; writes <code>.fahh/plans/&lt;id&gt;.md</code> for you to approve and implement.</td></tr>
-          <tr><td><code>bypass</code></td><td>Every prompt auto-approved. Built-in denies (sudo, <code>rm -rf /*</code>, <code>git push --force</code>, <code>.git/*</code>, <code>.fahh/permissions.json</code>) and your rules still apply.</td></tr>
-        </tbody>
-      </table>
-      </div>
-
-      <div class="table-wrap">
-      <table>
-        <caption>Providers (key from an environment variable; Ollama needs none)</caption>
-        <thead><tr><th>Provider</th><th>Key</th><th>Base URL</th></tr></thead>
-        <tbody>
-          <tr><td>Groq (default)</td><td><code>GROQ_API_KEY</code></td><td><code>https://api.groq.com/openai/v1</code></td></tr>
-          <tr><td>NVIDIA NIM</td><td><code>NVIDIA_API_KEY</code></td><td><code>https://integrate.api.nvidia.com/v1</code></td></tr>
-          <tr><td>OpenRouter</td><td><code>OPENROUTER_API_KEY</code></td><td><code>https://openrouter.ai/api/v1</code></td></tr>
-          <tr><td>Gemini</td><td><code>GEMINI_API_KEY</code></td><td><code>https://generativelanguage.googleapis.com/v1beta/openai</code></td></tr>
-          <tr><td>Anthropic</td><td><code>ANTHROPIC_API_KEY</code></td><td><code>https://api.anthropic.com</code></td></tr>
-          <tr><td>Ollama</td><td>none</td><td><code>http://localhost:11434/v1</code></td></tr>
-        </tbody>
-      </table>
-      </div>
-      <p class="hint">Use <code>fahh-agent models list --provider groq</code> to see what your key can use right now.</p>
-    </section>
-
-    <section id="fahh-pieces">
-      <h2>How it fits with the other Fahh pieces</h2>
-      <div class="table-wrap">
-      <table>
-        <caption>Fahh is a small family. Each product is a separate repo.</caption>
-        <thead><tr><th>Product</th><th>What it is</th><th>Source</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><strong>fahh agent</strong></td>
-            <td>The terminal coding agent this page describes.</td>
-            <td><a href="https://github.com/Arnav1771/fahh-agent">Arnav1771/fahh-agent</a> (this page); agent source in <code>src-tauri/src/agent/</code> of <a href="https://github.com/Arnav1771/fahh-ide">Arnav1771/fahh-ide</a></td>
-          </tr>
-          <tr>
-            <td><strong>Fahh Editor</strong></td>
-            <td>The spatial AI code editor. Runs this agent as the Fahh Local panel.</td>
-            <td><a href="https://github.com/Arnav1771/fahh-ide">Arnav1771/fahh-ide</a></td>
-          </tr>
-          <tr>
-            <td><strong>Fahh Familiar</strong></td>
-            <td>VS Code extension (<strong>not</strong> "Fahh Local"). Extension id <code>stealth-keqing.fahh-local-chat</code>. Uses <code>fahh-agent --json</code>.</td>
-            <td><a href="https://github.com/Arnav1771/fahh-familiar">Arnav1771/fahh-familiar</a></td>
-          </tr>
-        </tbody>
-      </table>
-      </div>
-      <p class="hint"><strong>Fahh - Sound on Error</strong> is a different extension in another repo and is not part of this page.</p>
-    </section>
-
-    <section id="source">
-      <h2>Source and licence</h2>
-      <ul>
-        <li><strong>Agent source:</strong> <a href="https://github.com/Arnav1771/fahh-ide/tree/main/src-tauri/src/agent">github.com/Arnav1771/fahh-ide, src-tauri/src/agent/</a></li>
-        <li><strong>This page and docs:</strong> <a href="https://github.com/Arnav1771/fahh-agent">github.com/Arnav1771/fahh-agent</a></li>
-        <li><strong>Licence:</strong> MIT &mdash; the agent ships in Fahh Editor; see <a href="https://github.com/Arnav1771/fahh-ide/blob/main/LICENSE">fahh-ide/LICENSE</a>.</li>
-      </ul>
-    </section>
-
-    <section id="get-started">
-      <h2>Get started</h2>
-      <ol>
-        <li>Install it: <code>curl -fsSL https://arnav1771.github.io/fahh-agent/install.sh | sh</code> (Windows: <code>irm https://arnav1771.github.io/fahh-agent/install.ps1 | iex</code>), or build the agent from source.</li>
-        <li>Export a provider key, for example <code>export GROQ_API_KEY=&lt;your key&gt;</code>.</li>
-        <li>Run <code>fahh-agent</code> in a project folder. Type <code>/help</code> to list slash commands.</li>
-        <li>Try <code>fahh agent "add a test for parse_date"</code>. It shows a diff and asks before it changes anything.</li>
-      </ol>
-      <div class="codeblock">
-        <button class="copy" data-copy="export GROQ_API_KEY=&lt;your key&gt;
-
-cd my-project
-fahh agent" aria-label="Copy get started commands">Copy</button>
-        <pre><code>export GROQ_API_KEY=&lt;your key&gt;
-cd my-project
-fahh agent</code></pre>
-      </div>
-    </section>
-
+<section class="hero" aria-labelledby="h1">
+  <div class="hero-copy">
+    <h1 id="h1">fahh-agent reads, edits and runs code in your project from a terminal, and asks before it changes anything.</h1>
+    <p class="lede">It is the agent from Fahh Editor without the window. You bring the key: Groq, NVIDIA, OpenRouter, Gemini, Anthropic, or Ollama on your own machine.</p>
+    <div class="cmdline">
+      <code>curl -fsSL https://arnav1771.github.io/<wbr>fahh-agent/<wbr>install.sh | sh</code>
+      <button class="copy" type="button" data-copy="curl -fsSL https://arnav1771.github.io/fahh-agent/install.sh | sh" aria-label="Copy the Linux and macOS install command">copy</button>
+    </div>
+    <p class="small">Linux and macOS. <a href="#install">Windows, and what the installer does</a>.</p>
   </div>
+
+  <figure class="term" id="term">
+    <figcaption class="term-bar">
+      <span>fahh-agent, one session</span>
+      <span class="legend"><span class="ph">&lt;like this&gt;</span> is filled in by your model or your machine</span>
+    </figcaption>
+    <div class="screen" id="screen" tabindex="0" role="region" aria-label="Terminal session transcript. Real commands and prompts; model output is shown as labelled placeholders.">
+<div class="l in" data-wait="700" data-note="There is no default model, on purpose: models come and go, so you ask your provider."><span class="ps">$</span> <span class="ty" data-t="fahh-agent models list --provider groq">fahh-agent models list --provider groq</span></div>
+<div class="l mock">(one model id per line, as your provider lists them)</div>
+<div class="l in" data-wait="500" data-note="Sessions are saved per folder."><span class="ps">$</span> <span class="ty" data-t="fahh-agent sessions ls">fahh-agent sessions ls</span></div>
+<div class="l out">no saved sessions for /home/you/my-project</div>
+<div class="l in" data-wait="500" data-note="Without a prompt it starts the REPL. The header is model, mode, folder."><span class="ps">$</span> <span class="ty" data-t="fahh-agent --model &#123;&#123;model id}}">fahh-agent --model <span class="ph">&lt;model id&gt;</span></span></div>
+<div class="l out box">╭───────────────────────────────────────╮
+│ ✻ Fahh agent                          │
+│   model  <span class="ph">&lt;model id&gt;</span>                   │
+│   mode   normal                       │
+│   cwd    /home/you/my-project         │
+│   /help lists commands, Ctrl-D leaves │
+╰───────────────────────────────────────╯</div>
+<div class="l in" data-wait="600" data-note="Anything that is not a slash command goes to the model."><span class="ps">›</span> <span class="ty" data-t="add a test for parse_date">add a test for parse_date</span></div>
+<div class="l out call" data-wait="500" data-note="Each tool call prints as name(args). The names are the agent's; the arguments are the model's.">⏺ read_file({"path":"<span class="ph">&lt;path the model picks&gt;</span>"})</div>
+<div class="l out dim">  ⎿ ok (<span class="ph">&lt;n&gt;</span>ms)</div>
+<div class="l mock">(the model's reply streams here)</div>
+<div class="l out call" data-wait="300">⏺ edit_file({"path":"<span class="ph">&lt;path&gt;</span>","old_str":"<span class="ph">&lt;text&gt;</span>","new_str":"<span class="ph">&lt;text&gt;</span>"})</div>
+<div class="l out ask" data-wait="300" data-note="Every edit shows a diff first. Anything other than y or a counts as no."><span class="dia">◆</span> <b>Edit <span class="ph">&lt;path&gt;</span></b>
+    <span class="minus">- <span class="ph">&lt;old lines&gt;</span></span>
+    <span class="plus">+ <span class="ph">&lt;new lines&gt;</span></span></div>
+<div class="l in" data-wait="700"><span class="ps">  allow? [y]es / [N]o / [a]lways &gt;</span> <span class="ty" data-t="y">y</span></div>
+<div class="l out dim">  ⎿ ok (<span class="ph">&lt;n&gt;</span>ms)
+  ⎿ <span class="chg">changed <span class="ph">&lt;path&gt;</span></span></div>
+<div class="l out call" data-wait="500">⏺ run_command({"command":"<span class="ph">&lt;command the model picks&gt;</span>"})</div>
+<div class="l out ask" data-wait="300" data-note="Commands are shown before they run. [e]dit lets you change the command first."><span class="dia">◆</span> <b>Run a command in /home/you/my-project</b>
+    <span class="dim">$ <span class="ph">&lt;command&gt;</span></span></div>
+<div class="l in" data-wait="700"><span class="ps">  allow? [y]es / [N]o / [a]lways / [e]dit &gt;</span> <span class="ty" data-t="e">e</span></div>
+<div class="l in" data-wait="400"><span class="ps">  command &gt;</span> <span class="ty" data-t="&#123;&#123;your edited command}}"><span class="ph">&lt;your edited command&gt;</span></span></div>
+<div class="l out dim">  ⎿ ok (<span class="ph">&lt;n&gt;</span>ms)</div>
+<div class="l mock">(the model's reply streams here)</div>
+<div class="l out dim" data-wait="200">[done in <span class="ph">&lt;n&gt;</span> step(s); changed: <span class="ph">&lt;path&gt;</span>]</div>
+<div class="l in" data-wait="900" data-note="/help prints the table the editor's slash menu reads. Both come from one file."><span class="ps">›</span> <span class="ty" data-t="/help">/help</span></div>
+<div class="l out">Session
+  /model [name]                Show or switch the model
+  /mode [normal|accept-edits|smart|plan|bypass] Show or switch the permission mode
+  /ask &lt;question&gt;              Read-only Q&amp;A, one shot: no changes
+  /plan [prompt]               Plan mode: research read-only, write a plan
+<span class="dim">  (trimmed here: all 37 commands are listed further down)</span></div>
+<div class="l in" data-wait="800" data-note="/model asks the provider what it offers right now."><span class="ps">›</span> <span class="ty" data-t="/model">/model</span></div>
+<div class="l out">model: <span class="ph">&lt;model id&gt;</span>
+available from this provider (<span class="ph">&lt;n&gt;</span>):
+  <span class="ph">&lt;model id&gt;</span>
+  <span class="ph">&lt;model id&gt;</span>
+switch with /model &lt;name&gt;</div>
+<div class="l in" data-wait="800" data-note="Bypass still honours the built-in denies: sudo, rm -rf /*, git push --force and a few more."><span class="ps">›</span> <span class="ty" data-t="/mode bypass">/mode bypass</span></div>
+<div class="l out">mode: bypass
+WARNING: bypass auto-approves every prompt. Deny rules in .fahh/permissions.json and the built-in blocks still apply.</div>
+<div class="l in" data-wait="700"><span class="ps">›</span> <span class="ty" data-t="/mode normal">/mode normal</span></div>
+<div class="l out">mode: normal</div>
+<div class="l in" data-wait="800" data-note="Summarises older turns to free context."><span class="ps">›</span> <span class="ty" data-t="/compact">/compact</span></div>
+<div class="l out">compacted <span class="ph">&lt;n&gt;</span> messages: ~<span class="ph">&lt;before&gt;</span> -&gt; ~<span class="ph">&lt;after&gt;</span> tokens</div>
+<div class="l in" data-wait="700" data-note="Token counts are estimates, and the output says so."><span class="ps">›</span> <span class="ty" data-t="/usage">/usage</span></div>
+<div class="l out">model calls: <span class="ph">&lt;n&gt;</span>
+tool calls: <span class="ph">&lt;n&gt;</span>
+tokens in: ~<span class="ph">&lt;n&gt;</span>
+tokens out: ~<span class="ph">&lt;n&gt;</span> (estimated)</div>
+<div class="l in" data-wait="700" data-note="Skills are folders with a SKILL.md."><span class="ps">›</span> <span class="ty" data-t="/skills">/skills</span></div>
+<div class="l out">no skills yet: put a folder with a SKILL.md in .fahh/skills/&lt;name&gt;/ (this project) or ~/.fahh/skills/&lt;name&gt;/ (every project)</div>
+<div class="l in" data-wait="800" data-note="Ctrl-D leaves too."><span class="ps">›</span> <span class="ty" data-t="/exit">/exit</span></div>
+<div class="l out end" data-wait="300"><span class="ps">$</span> </div>
+    </div>
+    <div class="term-status">
+      <p class="note" id="note" aria-live="off">Commands, prompts and output strings are the agent's own, from its source.</p>
+      <div class="ctl">
+        <button type="button" id="replay">Replay</button>
+        <button type="button" id="skip">Skip to end</button>
+      </div>
+    </div>
+  </figure>
+</section>
+
+<section class="slab" id="asks" aria-labelledby="asks-h">
+  <h2 id="asks-h">Nothing changes until you answer.</h2>
+  <p class="slab-lede">Every edit shows a diff first and every command is shown before it runs. Then the agent waits at one prompt, and these are its answers.</p>
+  <dl class="answers">
+    <div><dt>[y]es</dt><dd>Allow this one.</dd></div>
+    <div><dt>[N]o</dt><dd>The default. Any other answer is also a no, and so is a closed stdin: with no terminal it never approves.</dd></div>
+    <div><dt>[a]lways</dt><dd>Allow it and remember that for this project. The rule is stored in the app data folder, where nothing in your repository can write it.</dd></div>
+    <div><dt>[e]dit</dt><dd>Commands only. Type a different command; that one is the one that runs.</dd></div>
+  </dl>
+</section>
+
+<section class="modes" aria-labelledby="modes-h">
+  <h2 id="modes-h">Five permission modes</h2>
+  <p class="aside">Set with <code>--permission-mode</code> or <code>/mode</code>. The default is <b>normal</b>.</p>
+  <ul class="ruled">
+    <li><code class="k">normal</code><span>Asks before every edit and command. Diffs first.</span></li>
+    <li><code class="k">accept-edits</code><span>Edits apply right away. Commands still ask.</span></li>
+    <li><code class="k">smart</code><span>Edits are auto-approved. A judge model screens each command before it runs.</span></li>
+    <li><code class="k">plan</code><span>Read-only research, then it writes <code>.fahh/plans/&lt;id&gt;.md</code> and asks if it should implement it.</span></li>
+    <li><code class="k">bypass</code><span>Approves every prompt. The built-in denies still win: <code>sudo</code>, <code>rm -rf /*</code>, <code>git push --force</code>, edits to <code>.git/</code> and to <code>.fahh/permissions.json</code>. So do your own deny rules.</span></li>
+  </ul>
+  <p class="foot">A project can add deny rules in <code>.fahh/permissions.json</code>; its allow rules are ignored, so a cloned repo cannot pre-approve anything.</p>
+</section>
+
+<section class="install" id="install" aria-labelledby="install-h">
+  <div class="side">
+    <h2 id="install-h">Install</h2>
+    <p>The agent ships inside Fahh Editor until it has its own build. The script installs the editor and puts <code>fahh</code> and <code>fahh-agent</code> on your PATH (on Linux and macOS, in <code>~/.local/bin</code>).</p>
+  </div>
+  <div class="main">
+    <div class="step">
+      <p class="lab">Linux and macOS</p>
+      <div class="cmdline big">
+        <code>curl -fsSL https://arnav1771.github.io/<wbr>fahh-agent/<wbr>install.sh | sh</code>
+        <button class="copy" type="button" data-copy="curl -fsSL https://arnav1771.github.io/fahh-agent/install.sh | sh" aria-label="Copy the Linux and macOS install command">copy</button>
+      </div>
+    </div>
+    <div class="step">
+      <p class="lab">Windows, PowerShell</p>
+      <div class="cmdline big">
+        <code>irm https://arnav1771.github.io/<wbr>fahh-agent/<wbr>install.ps1 | iex</code>
+        <button class="copy" type="button" data-copy="irm https://arnav1771.github.io/fahh-agent/install.ps1 | iex" aria-label="Copy the Windows install command">copy</button>
+      </div>
+    </div>
+    <p class="status">The Linux script was tested. The macOS and Windows paths follow the editor's installers and were not run.</p>
+
+    <div class="step">
+      <p class="lab">Then, in a new terminal</p>
+      <div class="cmdline big block">
+        <pre><code>export GROQ_API_KEY=&lt;your key&gt;
+fahh-agent models list --provider groq
+cd my-project
+fahh-agent --model &lt;a model id from that list&gt;</code></pre>
+        <button class="copy" type="button" data-copy="export GROQ_API_KEY=&lt;your key&gt;
+fahh-agent models list --provider groq
+cd my-project
+fahh-agent --model &lt;a model id from that list&gt;" aria-label="Copy the first-run commands">copy</button>
+      </div>
+    </div>
+    <p class="status">On Windows the command is <code>fahh-agent</code>. Linux and macOS also accept <code>fahh agent</code>. Ollama needs no key. Keys are read from environment variables only and are never printed.</p>
+    <p class="status">From source: <code>git clone https://github.com/Arnav1771/fahh-ide.git</code>, then <code>cd fahh-ide/src-tauri</code> and <code>cargo run --bin fahh-agent -- models list --provider groq</code>.</p>
+  </div>
+</section>
+
+<section class="index" id="commands" aria-labelledby="cmd-h">
+  <div class="index-head">
+    <h2 id="cmd-h"><span class="num">37</span> slash commands</h2>
+    <p>Type <code>/help</code> in the REPL for this list. The terminal and the editor's panel read the same file, <code>slash-commands.json</code>. A command given as the prompt (<code>fahh-agent "/usage"</code>) runs once and exits.</p>
+  </div>
+  <div class="idx">
+<div class="grp"><h3>Session <span class="n">28</span></h3><ul class="rows">
+<li><code class="c">/model</code><span class="d">Show or switch the model <span class="arg">[name]</span></span></li>
+<li><code class="c">/mode</code><span class="d">Show or switch the permission mode <span class="arg">[normal|accept-edits|smart|plan|bypass]</span></span></li>
+<li><code class="c">/ask</code><span class="d">Read-only Q&amp;A, one shot: no changes <span class="arg">&lt;question&gt;</span></span></li>
+<li><code class="c">/plan</code><span class="d">Plan mode: research read-only, write a plan <span class="arg">[prompt]</span></span></li>
+<li><code class="c">/code</code><span class="d">Normal mode: all tools, normal prompts <span class="arg">[prompt]</span></span></li>
+<li><code class="c">/normal</code><span class="d">Switch to normal mode</span></li>
+<li><code class="c">/accept-edits</code><span class="d">Edits apply right away; commands still ask <span class="arg">[prompt]</span> <span class="al">also /edits /auto</span></span></li>
+<li><code class="c">/smart</code><span class="d">Edits auto-approved; a judge model screens commands <span class="arg">[prompt]</span></span></li>
+<li><code class="c">/bypass</code><span class="d">Auto-approve everything (deny rules still apply) <span class="arg">[prompt]</span> <span class="al">also /yolo /dangerous</span></span></li>
+<li><code class="c">/fast</code><span class="d">Use the fast model for this prompt <span class="arg">[prompt]</span></span></li>
+<li><code class="c">/loop</code><span class="d">Run, then review the diff and repeat until approved <span class="arg">&lt;prompt&gt;</span></span></li>
+<li><code class="c">/btw</code><span class="d">Side question, not added to the conversation <span class="arg">&lt;prompt&gt;</span></span></li>
+<li><code class="c">/compact</code><span class="d">Summarise older turns to free context</span></li>
+<li><code class="c">/context</code><span class="d">Context window usage</span></li>
+<li><code class="c">/usage</code><span class="d">Calls and estimated tokens this session <span class="al">also /stats /session-stats</span></span></li>
+<li><code class="c">/clear</code><span class="d">Start a fresh session <span class="al">also /new</span></span></li>
+<li><code class="c">/continue</code><span class="d">Continue the latest (or a given) session <span class="arg">[id]</span></span></li>
+<li><code class="c">/resume</code><span class="d">Pick a saved session to resume <span class="arg">[id]</span></span></li>
+<li><code class="c">/ls</code><span class="d">List saved sessions for this workspace <span class="al">also /list-sessions</span></span></li>
+<li><code class="c">/title</code><span class="d">Rename this session <span class="arg">&lt;title&gt;</span> <span class="al">also /rename-session</span></span></li>
+<li><code class="c">/rm-session</code><span class="d">Delete a saved session <span class="arg">&lt;id&gt;</span></span></li>
+<li><code class="c">/steps</code><span class="d">List the steps (user requests) so far</span></li>
+<li><code class="c">/fork</code><span class="d">Branch the conversation into a new session <span class="arg">[step]</span></span></li>
+<li><code class="c">/undo</code><span class="d">Revert the files the latest turn changed</span></li>
+<li><code class="c">/revert</code><span class="d">Undo file changes from a step and rewind to it <span class="arg">&lt;step&gt;</span></span></li>
+<li><code class="c">/export</code><span class="d">Write the session as Markdown <span class="arg">[path]</span></span></li>
+<li><code class="c">/copy</code><span class="d">Copy the last reply</span></li>
+<li><code class="c">/exit</code><span class="d">Leave <span class="al">also /quit</span></span></li>
+</ul></div>
+<div class="grp"><h3>Workspace <span class="n">6</span></h3><ul class="rows">
+<li><code class="c">/workspace</code><span class="d">Show the workspace folders</span></li>
+<li><code class="c">/add-dir</code><span class="d">Let the agent work in another folder too <span class="arg">&lt;path&gt;</span></span></li>
+<li><code class="c">/remove-dir</code><span class="d">Stop including an added folder <span class="arg">&lt;path&gt;</span></span></li>
+<li><code class="c">/agents</code><span class="d">List subagent definitions (and problems)</span></li>
+<li><code class="c">/agent</code><span class="d">Run one subagent directly <span class="arg">&lt;name&gt; &lt;task&gt;</span></span></li>
+<li><code class="c">/skills</code><span class="d">List skills (and problems). /skill-name runs one; &quot;use required skills&quot; picks for you</span></li>
+</ul></div>
+<div class="grp"><h3>Help <span class="n">3</span></h3><ul class="rows">
+<li><code class="c">/help</code><span class="d">List the slash commands <span class="al">also /?</span></span></li>
+<li><code class="c">/shortcuts</code><span class="d">Keyboard shortcuts</span></li>
+<li><code class="c">/config</code><span class="d">Show the current settings (never the key)</span></li>
+</ul></div>
+  </div>
+
+  <div class="trio">
+    <div class="grp">
+      <h3>Tools <span class="n">11</span></h3>
+      <ul class="rows">
+        <li><code class="c">list_dir</code><span class="d">One level of a directory.</span></li>
+        <li><code class="c">read_file</code><span class="d">A text file, with line numbers.</span></li>
+        <li><code class="c">search</code><span class="d">Regex over workspace files; returns file:line: text.</span></li>
+        <li><code class="c">edit_file</code><span class="d">Replace an exact string; it must match once, or set replace_all.</span></li>
+        <li><code class="c">write_file</code><span class="d">Create a file or overwrite it.</span></li>
+        <li><code class="c">run_command</code><span class="d">A shell command in the workspace root.</span></li>
+        <li><code class="c">web_fetch</code><span class="d">GET a page or API response as text. Local and private addresses are refused.</span></li>
+        <li><code class="c">get_diagnostics</code><span class="d">Editor errors and warnings per file.</span></li>
+        <li><code class="c">write_plan</code><span class="d">Plan mode: the plan as Markdown.</span></li>
+        <li><code class="c">delegate</code><span class="d">Hand a task to a subagent.</span></li>
+        <li><code class="c">use_skill</code><span class="d">Load a skill's instructions.</span></li>
+      </ul>
+    </div>
+    <div class="grp">
+      <h3>Providers <span class="n">6</span></h3>
+      <ul class="rows">
+        <li><code class="c">groq</code><span class="d">The default. <code>GROQ_API_KEY</code></span></li>
+        <li><code class="c">gemini</code><span class="d"><code>GEMINI_API_KEY</code></span></li>
+        <li><code class="c">nvidia</code><span class="d"><code>NVIDIA_API_KEY</code></span></li>
+        <li><code class="c">openrouter</code><span class="d"><code>OPENROUTER_API_KEY</code></span></li>
+        <li><code class="c">anthropic</code><span class="d"><code>ANTHROPIC_API_KEY</code></span></li>
+        <li><code class="c">ollama</code><span class="d">Local model, no key.</span></li>
+      </ul>
+      <p class="foot">Choose with <code>--provider</code>. The model has no default: <code>--model</code>, or <code>FAHH_AGENT_MODEL</code>.</p>
+    </div>
+    <div class="grp">
+      <h3>Flags <span class="n">13</span></h3>
+      <ul class="rows">
+        <li><code class="c">--cwd DIR</code><span class="d">Work in another folder.</span></li>
+        <li><code class="c">--provider P</code><span class="d">See the left.</span></li>
+        <li><code class="c">--model M</code><span class="d">Which model.</span></li>
+        <li><code class="c">--permission-mode</code><span class="d">Also <code>--mode</code>.</span></li>
+        <li><code class="c">-p, --print</code><span class="d">Run the prompt, print only the answer, exit.</span></li>
+        <li><code class="c">-c, --continue</code><span class="d">Latest session.</span></li>
+        <li><code class="c">-r, --resume ID</code><span class="d">A given session.</span></li>
+        <li><code class="c">--prompt-file F</code><span class="d">Read the prompt from a file.</span></li>
+        <li><code class="c">--fast-model M</code><span class="d">For <code>/fast</code>.</span></li>
+        <li><code class="c">--judge-model M</code><span class="d">Screens commands in smart mode.</span></li>
+        <li><code class="c">--config FILE</code><span class="d">JSON: provider, model, mode and the two above.</span></li>
+        <li><code class="c">--export PATH</code><span class="d">Write the session as Markdown.</span></li>
+        <li><code class="c">--json</code><span class="d">The editor interface, below.</span></li>
+      </ul>
+      <p class="foot">Plus <code>models list</code> and <code>sessions ls</code>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="notes" aria-labelledby="notes-h">
+  <h2 id="notes-h">What the commands do not say</h2>
+  <dl>
+    <div><dt>Sessions</dt><dd>Saved per folder. The agent takes a file checkpoint before each edit, so <code>/undo</code> reverts the files the latest turn changed, and <code>/revert &lt;step&gt;</code> goes back further and rewinds the conversation. <code>/fork</code> branches one. <code>/compact</code> folds older turns into a summary, and the conversation cannot be rewound past a compact.</dd></div>
+    <div><dt>Subagents</dt><dd>Three built in: <code>explore</code> (read-only search), <code>reviewer</code> (reads a diff, answers APPROVED or CHANGES) and <code>planner</code>. Add your own in <code>.fahh/agents/*.md</code> or <code>~/.fahh/agents/*.md</code>. A child never gets more permission than its parent. <code>/loop &lt;prompt&gt;</code> runs, has the reviewer check the diff, and repeats until it approves, 3 rounds by default.</dd></div>
+    <div><dt>Skills</dt><dd>Folders with a <code>SKILL.md</code>, read from <code>~/.claude/skills</code>, <code>~/.fahh/skills</code>, <code>.claude/skills</code> and <code>.fahh/skills</code> in the project; later wins. Only names and descriptions go in the prompt; <code>use_skill</code> loads the body on demand. <code>/skill-name task</code> runs one.</dd></div>
+    <div><dt>--json</dt><dd>One JSON line per event on stdout, one line per prompt or approval answer on stdin. This is how editors drive the agent; Fahh Familiar does.</dd></div>
+  </dl>
+</section>
+
+<section class="family" id="family" aria-labelledby="fam-h">
+  <h2 id="fam-h">Three pieces, three repositories</h2>
+  <table>
+    <thead><tr><th scope="col">Name</th><th scope="col">What it is</th><th scope="col">Source</th></tr></thead>
+    <tbody>
+      <tr>
+        <th scope="row">fahh-agent</th>
+        <td>The terminal agent this page is about. Source lives in <code>src-tauri/src/agent/</code> of the editor's repository; this repository holds the page and the installers.</td>
+        <td><a href="https://github.com/Arnav1771/fahh-agent">Arnav1771/fahh-agent</a></td>
+      </tr>
+      <tr>
+        <th scope="row">Fahh Editor</th>
+        <td>The editor: &ldquo;a spatial AI code editor with loud opinions&rdquo;, version 0.9.3. The agent ships inside it and is also a panel there.</td>
+        <td><a href="https://github.com/Arnav1771/fahh-ide">Arnav1771/fahh-ide</a></td>
+      </tr>
+      <tr>
+        <th scope="row">Fahh Familiar</th>
+        <td>The VS Code extension, 0.4.0, id <code>stealth-keqing.fahh-local-chat</code>. A side-bar chat that drives <code>fahh-agent --json</code> in the open folder, with Allow, Always and Deny on edits and commands.</td>
+        <td><a href="https://github.com/Arnav1771/fahh-familiar">Arnav1771/fahh-familiar</a></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="source" id="source" aria-labelledby="src-h">
+  <h2 id="src-h">Source and licence</h2>
+  <ul>
+    <li>The agent: <a href="https://github.com/Arnav1771/fahh-ide/tree/main/src-tauri/src/agent">fahh-ide, src-tauri/src/agent</a></li>
+    <li>This page and the installers: <a href="https://github.com/Arnav1771/fahh-agent">fahh-agent</a></li>
+    <li>MIT, as in <a href="https://github.com/Arnav1771/fahh-ide/blob/main/LICENSE">fahh-ide/LICENSE</a>.</li>
+  </ul>
+</section>
+
 </main>
 
-<footer class="site-footer">
-  <div class="wrap">
-    <p>Published on GitHub Pages: <a href="https://arnav1771.github.io/fahh-agent/">https://arnav1771.github.io/fahh-agent/</a> &middot; Source: <a href="https://github.com/Arnav1771/fahh-agent">github.com/Arnav1771/fahh-agent</a></p>
-  </div>
+<footer class="foot-bar">
+  <p><span class="ps">›</span> exit</p>
+  <p class="done">[done in 1 step(s); changed: nothing]</p>
+  <p class="meta">Published from <code>main</code> by GitHub Pages. No scripts or fonts from anywhere else.</p>
 </footer>
 
 <script src="script.js"></script>
