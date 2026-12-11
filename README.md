@@ -2,6 +2,8 @@
 
 The terminal coding agent from Fahh Editor: a Claude Code-style agent you run in any terminal.
 
+Landing page: https://arnav1771.github.io/fahh-agent/
+
 ```
 fahh agent            # interactive session in the current folder
 fahh-agent --json     # machine interface used by editors (see Fahh Familiar)
