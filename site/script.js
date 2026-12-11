@@ -135,11 +135,11 @@
         ty.parentNode.insertBefore(cursor, ty.nextSibling);
         toEnd();
         for (var c = 1; c <= raw.length; c++) {
-          await sleep(22 + Math.random() * 34);
+          await sleep(16 + Math.random() * 26);
           if (id !== run) return;
           ty.innerHTML = render(raw.slice(0, c));
         }
-        await sleep(320);
+        await sleep(240);
         if (id !== run) return;
       } else {
         l.appendChild(cursor);
