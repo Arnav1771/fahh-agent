@@ -37,7 +37,7 @@ Windows (PowerShell):
 irm https://arnav1771.github.io/fahh-agent/install.ps1 | iex
 ```
 
-Then run `fahh agent` in any project folder. Set a provider key first, for example `GROQ_API_KEY`
+Then run `fahh-agent` (Linux and macOS also accept `fahh agent`) in any project folder. Set a provider key first, for example `GROQ_API_KEY`
 (also `GEMINI_API_KEY`, `NVIDIA_API_KEY`, `OPENROUTER_API_KEY`, `ANTHROPIC_API_KEY`); `fahh-agent models list`
 shows what your key can use. The installer downloads Fahh Editor from the
 [fahh-ide releases](https://github.com/Arnav1771/fahh-ide/releases); the agent ships inside it. The Linux

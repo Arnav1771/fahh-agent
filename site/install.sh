@@ -38,8 +38,9 @@ case "$OS" in
     URL=$(asset '_amd64\.AppImage$') || true
     [ -n "$URL" ] || die "no AppImage in that release"
     say "Downloading $(basename "$URL") ..."
-    curl -fL --progress-bar -o "$BIN/fahh-editor.AppImage" "$URL"
-    chmod +x "$BIN/fahh-editor.AppImage"
+    curl -fL --progress-bar -o "$TMP/fahh.AppImage" "$URL"
+    chmod +x "$TMP/fahh.AppImage"
+    mv -f "$TMP/fahh.AppImage" "$BIN/fahh-editor.AppImage"
     # No FUSE (containers, WSL)? The AppImage can unpack itself and run.
     wrapper fahh "env APPIMAGE_EXTRACT_AND_RUN=1 \"$BIN/fahh-editor.AppImage\""
     wrapper fahh-agent "env APPIMAGE_EXTRACT_AND_RUN=1 \"$BIN/fahh-editor.AppImage\" agent"
@@ -53,10 +54,14 @@ case "$OS" in
     MNT=$(hdiutil attach -nobrowse -readonly "$TMP/fahh.dmg" | sed -n 's#.*\(/Volumes/.*\)$#\1#p' | tail -1)
     [ -n "$MNT" ] || die "could not open the disk image"
     APP=$(find "$MNT" -maxdepth 1 -name '*.app' | head -1)
+    [ -n "$APP" ] || { hdiutil detach -quiet "$MNT" || true; die "no app inside the disk image"; }
     DEST="$HOME/Applications"; mkdir -p "$DEST"
     rm -rf "$DEST/$(basename "$APP")"; cp -R "$APP" "$DEST/"
     hdiutil detach -quiet "$MNT" || true
-    EXE=$(find "$DEST/$(basename "$APP")/Contents/MacOS" -type f | head -1)
+    xattr -dr com.apple.quarantine "$DEST/$(basename "$APP")" 2>/dev/null || true
+    EXENAME=$(/usr/libexec/PlistBuddy -c "Print :CFBundleExecutable" "$DEST/$(basename "$APP")/Contents/Info.plist" 2>/dev/null || true)
+    EXE="$DEST/$(basename "$APP")/Contents/MacOS/${EXENAME:-fahh-editor}"
+    [ -x "$EXE" ] || die "could not find the app program at $EXE"
     wrapper fahh "\"$EXE\""
     wrapper fahh-agent "\"$EXE\" agent"
     ;;
@@ -66,5 +71,5 @@ esac
 say ""
 say "Installed: $BIN/fahh and $BIN/fahh-agent"
 case ":$PATH:" in *":$BIN:"*) ;; *) say "Add this to your shell profile, then open a new terminal:"; say "  export PATH=\"$BIN:\$PATH\"";; esac
-say "Try it:  fahh agent"
+say "Try it:  fahh-agent      (also: fahh agent)"
 say "Add a provider key first (for example GROQ_API_KEY) - see https://arnav1771.github.io/fahh-agent/"
