@@ -410,3 +410,8 @@ a:focus-visible {
     scroll-behavior: auto !important;
   }
 }
+
+.skip-link:focus, .skip-link:focus-visible {
+  position: fixed; left: 8px; top: 8px; z-index: 100; width: auto; height: auto; clip: auto; overflow: visible;
+  padding: .75rem 1rem; background: Canvas; color: CanvasText; outline: 2px solid currentColor; transform: none;
+}

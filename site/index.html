@@ -47,10 +47,19 @@
 
     <section id="install">
       <h2>Install</h2>
-      <p>The <code>fahh-agent</code> binary ships with <strong>Fahh Editor v0.9.3</strong> until the agent has its own build.</p>
+      <p>The <code>fahh-agent</code> program ships inside <strong>Fahh Editor</strong> until the agent has its own build. One command installs it and puts <code>fahh-agent</code> on your PATH.</p>
+      <div class="codeblock">
+        <button class="copy" data-copy="curl -fsSL https://arnav1771.github.io/fahh-agent/install.sh | sh" aria-label="Copy the Linux and macOS install command">Copy</button>
+        <pre><code>curl -fsSL https://arnav1771.github.io/fahh-agent/install.sh | sh</code></pre>
+      </div>
+      <p class="hint">Linux and macOS. The Linux install was tested; the macOS install was not run.</p>
+      <div class="codeblock">
+        <button class="copy" data-copy="irm https://arnav1771.github.io/fahh-agent/install.ps1 | iex" aria-label="Copy the Windows install command">Copy</button>
+        <pre><code>irm https://arnav1771.github.io/fahh-agent/install.ps1 | iex</code></pre>
+      </div>
+      <p class="hint">Windows (PowerShell). Not run on Windows yet; it starts the Fahh Editor installer.</p>
       <ol>
-        <li>Install Fahh Editor v0.9.3 from <a href="https://github.com/Arnav1771/fahh-ide/releases/tag/v0.9.3">its GitHub releases</a>.</li>
-        <li>Open a terminal in a project folder and run <code>fahh agent</code> (Linux and macOS) or <code>fahh-agent</code> (Windows).</li>
+        <li>Open a new terminal in a project folder and run <code>fahh-agent</code> (Linux and macOS also accept <code>fahh agent</code>).</li>
         <li>Set a provider key first, for example <code>export GROQ_API_KEY=...</code>. Ollama needs no key.</li>
       </ol>
       <div class="codeblock">
@@ -150,9 +159,9 @@ fahh agent</code></pre>
     <section id="get-started">
       <h2>Get started</h2>
       <ol>
-        <li>Install Fahh Editor v0.9.3 (or build the agent from source).</li>
+        <li>Install it: <code>curl -fsSL https://arnav1771.github.io/fahh-agent/install.sh | sh</code> (Windows: <code>irm https://arnav1771.github.io/fahh-agent/install.ps1 | iex</code>), or build the agent from source.</li>
         <li>Export a provider key, for example <code>export GROQ_API_KEY=&lt;your key&gt;</code>.</li>
-        <li>Run <code>fahh agent</code> in a project folder. Type <code>/help</code> to list slash commands.</li>
+        <li>Run <code>fahh-agent</code> in a project folder. Type <code>/help</code> to list slash commands.</li>
         <li>Try <code>fahh agent "add a test for parse_date"</code>. It shows a diff and asks before it changes anything.</li>
       </ol>
       <div class="codeblock">
